@@ -3,75 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Bundesliga 12-Team Tournament Hub</title>
+    <title>Germany Bundesliga - Tournament Hub</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-        body { font-family: 'Poppins', sans-serif; background-color: #ffffff; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; }
         ::-webkit-scrollbar { width: 4px; height: 4px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         .scrollbar-hidden::-webkit-scrollbar { display: none; }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col bg-white">
-    <header class="bg-white border-b-4 border-[#d3010c] sticky top-0 z-50 shadow-md">
+<body class="text-slate-800 min-h-screen flex flex-col">
+    <!-- Header with Clean White & Bold Red Theme -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 py-3 flex flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2">
-                <div class="bg-[#d3010c] p-1 rounded-lg h-9 w-9 overflow-hidden flex items-center justify-center shadow-md">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/b/df/Bundesliga_logo_%282017%29.svg" alt="Bundesliga" class="h-full w-full object-contain filter brightness-0 invert" crossorigin="anonymous">
+                <div class="bg-red-600 p-1.5 rounded-xl h-9 w-9 overflow-hidden flex items-center justify-center text-white shadow-md shadow-red-600/20">
+                    <i class="fa-solid fa-trophy text-sm"></i>
                 </div>
                 <div>
-                    <h1 class="text-sm font-black text-[#d3010c] tracking-wide">BUNDESLIGA</h1>
-                    <p class="text-[8px] text-red-600 font-extrabold uppercase">OFFICIAL TOURNAMENT HUB</p>
+                    <h1 class="text-sm font-black text-slate-900">GERMANY <span class="text-red-600">BUNDESLIGA</span></h1>
+                    <p class="text-[8px] text-slate-500 font-bold uppercase">COMMUNITY LEAGUE</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="promptAdminPassword()" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-[#d3010c] border border-red-200 text-[10px] font-bold hover:bg-[#d3010c] hover:text-white transition shadow-sm">
+                <button onclick="promptAdminPassword()" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 text-[10px] font-bold hover:bg-red-600 hover:text-white transition shadow-sm">
                     <i class="fa-solid fa-pen-to-square mr-1"></i> Admin Edit
                 </button>
                 <div class="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
-                    <button id="tab-fixtures-btn" onclick="switchTab('fixtures')" class="px-3 py-1.5 rounded-md text-[10px] font-bold text-white bg-[#d3010c] shadow-lg">Fixtures</button>
-                    <button id="tab-standings-btn" onclick="switchTab('standings')" class="px-3 py-1.5 rounded-md text-[10px] font-bold text-slate-600">Standings</button>
+                    <button id="tab-fixtures-btn" onclick="switchTab('fixtures')" class="px-3 py-1.5 rounded-md text-[10px] font-bold text-red-600 bg-white shadow-sm">Fixtures</button>
+                    <button id="tab-standings-btn" onclick="switchTab('standings')" class="px-3 py-1.5 rounded-md text-[10px] font-bold text-slate-500">Standings</button>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-3 py-5 flex-1 w-full bg-white">
+    <main class="max-w-7xl mx-auto px-3 py-5 flex-1 w-full">
         <div class="grid grid-cols-2 gap-2 mb-5">
-            <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl flex items-center gap-2 shadow-sm">
-                <i class="fa-solid fa-shield-halved text-[#d3010c] text-sm"></i>
-                <div><span class="text-[8px] text-slate-400 block uppercase font-semibold">Teams</span><span class="text-sm font-bold text-slate-800">12</span></div>
+            <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+                    <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <div><span class="text-[8px] text-slate-400 block uppercase font-semibold">Teams</span><span class="text-sm font-bold text-slate-800">15</span></div>
             </div>
-            <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl flex items-center gap-2 shadow-sm">
-                <i class="fa-solid fa-cloud text-[#d3010c] text-sm"></i>
-                <div><span class="text-[8px] text-slate-400 block uppercase font-semibold">Database</span><span class="text-xs font-bold text-emerald-600" id="sync-status">Connected</span></div>
+            <div class="bg-white border border-slate-200 p-3 rounded-xl shadow-sm flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <i class="fa-solid fa-cloud text-sm"></i>
+                </div>
+                <div><span class="text-[8px] text-slate-400 block uppercase font-semibold">Database</span><span class="text-xs font-bold text-emerald-600" id="sync-status">Local mode</span></div>
             </div>
         </div>
 
         <div id="tab-fixtures-content" class="space-y-4">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-sm">
-                <span class="text-[10px] font-bold text-[#d3010c] uppercase mb-2 block tracking-wider">Matchday Selector</span>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+                <span class="text-[10px] font-bold text-red-600 uppercase mb-2 block">Matchday Selector</span>
                 <div class="flex gap-2 overflow-x-auto scrollbar-hidden pb-1" id="matchday-selector-container"></div>
             </div>
 
-            <div class="flex justify-between items-center bg-slate-50 border-l-4 border-[#d3010c] p-3 rounded-r-xl shadow-sm">
-                <h2 class="text-sm font-black text-slate-800" id="fixture-round-title">ROUND 11</h2>
+            <div class="flex justify-between items-center bg-white border-l-4 border-red-600 p-3 rounded-r-xl shadow-sm">
+                <h2 class="text-sm font-black text-slate-800" id="fixture-round-title">ROUND 1</h2>
                 <div class="flex gap-1">
-                    <button onclick="changeMatchday(-1)" class="w-8 h-8 bg-slate-200 hover:bg-[#d3010c] hover:text-white rounded-lg text-slate-700 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button onclick="changeMatchday(1)" class="w-8 h-8 bg-slate-200 hover:bg-[#d3010c] hover:text-white rounded-lg text-slate-700 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    <button onclick="changeMatchday(-1)" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-lg text-red-600 transition flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                    <button onclick="changeMatchday(1)" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-lg text-red-600 transition flex items-center justify-center"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                 </div>
             </div>
             <div class="grid grid-cols-1 gap-3" id="fixtures-grid"></div>
         </div>
 
         <div id="tab-standings-content" class="hidden space-y-4">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-x-auto text-[10px] shadow-sm">
+            <div class="bg-white border border-slate-200 rounded-xl overflow-x-auto text-[10px] shadow-sm">
                 <table class="w-full text-center min-w-[500px]">
-                    <thead class="bg-slate-100 border-b border-slate-200">
-                        <tr class="text-slate-500 font-semibold">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr class="text-slate-500 font-bold">
                             <th class="py-3 px-2">#</th>
                             <th class="py-3 text-left pl-2">Club</th>
                             <th class="py-3">M</th>
@@ -81,10 +86,10 @@
                             <th class="py-3 hidden sm:table-cell">GF</th>
                             <th class="py-3 hidden sm:table-cell">GA</th>
                             <th class="py-3">GD</th>
-                            <th class="py-3 text-[#d3010c] font-bold">pts</th>
+                            <th class="py-3 text-red-600">pts</th>
                         </tr>
                     </thead>
-                    <tbody id="standings-table-body" class="divide-y divide-slate-200 font-medium text-slate-700"></tbody>
+                    <tbody id="standings-table-body" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
                 </table>
             </div>
         </div>
@@ -92,46 +97,42 @@
 
     <div id="admin-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
         <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-5 shadow-2xl max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
-                <h3 class="text-sm font-black text-[#d3010c] uppercase"><i class="fa-solid fa-shield-halved mr-1"></i> Admin Score Manager</h3>
-                <button onclick="closeAdminModal()" class="w-7 h-7 bg-slate-100 rounded-lg text-slate-500 hover:text-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+                <h3 class="text-sm font-black text-red-600 uppercase"><i class="fa-solid fa-shield-halved mr-1"></i> Admin Score Manager</h3>
+                <button onclick="closeAdminModal()" class="w-7 h-7 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="py-3 flex gap-2 items-center">
                 <label class="text-[10px] font-bold text-slate-500">Select Round:</label>
-                <select id="admin-round-select" onchange="renderAdminMatches()" class="bg-slate-50 text-xs font-bold text-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:border-[#d3010c]">
+                <select id="admin-round-select" onchange="renderAdminMatches()" class="bg-slate-50 text-xs font-bold text-slate-800 px-3 py-1.5 rounded-lg border border-slate-300 focus:outline-none focus:border-red-600">
                 </select>
             </div>
             <div class="flex-1 overflow-y-auto space-y-2 pr-1 my-2" id="admin-matches-container"></div>
-            <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-                <button onclick="closeAdminModal()" class="px-4 py-2 bg-slate-200 text-xs font-bold rounded-lg text-slate-700">Cancel</button>
-                <button onclick="saveAllResults()" class="px-4 py-2 bg-[#d3010c] text-white text-xs font-black rounded-lg shadow-lg hover:opacity-90">Save Changes</button>
+            <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+                <button onclick="closeAdminModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-xs font-bold rounded-lg text-slate-600">Cancel</button>
+                <button onclick="saveAllResults()" class="px-4 py-2 bg-red-600 text-white text-xs font-black rounded-lg shadow-md hover:bg-red-700">Save Changes</button>
             </div>
         </div>
     </div>
 
     <div id="password-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
         <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-xs p-5 shadow-2xl flex flex-col">
-            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
-                <h3 class="text-xs font-black text-[#d3010c] uppercase"><i class="fa-solid fa-lock mr-1"></i> Admin Password</h3>
-                <button onclick="closePasswordModal()" class="w-6 h-6 bg-slate-100 rounded-lg text-slate-500 hover:text-slate-800 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+                <h3 class="text-xs font-black text-red-600 uppercase"><i class="fa-solid fa-lock mr-1"></i> Admin Password</h3>
+                <button onclick="closePasswordModal()" class="w-6 h-6 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="py-4">
                 <label class="text-[10px] font-bold text-slate-500 mb-1 block">Enter Admin Password:</label>
-                <input type="password" id="admin-password-input" placeholder="Password" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-[#d3010c]">
+                <input type="password" id="admin-password-input" placeholder="Password" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-red-600">
                 <p id="password-error" class="text-[9px] text-red-500 mt-1 hidden">Incorrect password. Please try again.</p>
             </div>
             <div class="flex justify-end gap-2">
-                <button onclick="closePasswordModal()" class="px-3 py-1.5 bg-slate-200 text-[10px] font-bold rounded-lg text-slate-700">Cancel</button>
-                <button onclick="verifyPassword()" class="px-3 py-1.5 bg-[#d3010c] text-white text-[10px] font-black rounded-lg shadow-lg hover:opacity-90">Login</button>
+                <button onclick="closePasswordModal()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[10px] font-bold rounded-lg text-slate-600">Cancel</button>
+                <button onclick="verifyPassword()" class="px-3 py-1.5 bg-red-600 text-white text-[10px] font-black rounded-lg shadow-md hover:bg-red-700">Login</button>
             </div>
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
-
+    <script>
         const firebaseConfig = {
             apiKey: "",
             authDomain: "",
@@ -142,168 +143,184 @@
             measurementId: ""
         };
 
-        const TEAMS_LIST = [ 
-            { id: "BMU", name: "Bayern Munich", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282002%E2%80%932024%29.svg", telegram: "https://t.me/Kavin_9356" },
-            { id: "BVB", name: "Dortmund", logo: "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg", telegram: "https://t.me/" },
-            { id: "B04", name: "Leverkusen", logo: "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg", telegram: "https://t.me/a_saw_chan" },
-            { id: "SGE", name: "Frankfurt", logo: "https://upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg", telegram: "https://t.me/Bs134679" },
-            { id: "SCF", name: "Freiburg", logo: "https://upload.wikimedia.org/wikipedia/en/6/6d/SC_Freiburg_logo.svg", telegram: "https://t.me/native_burmese" },
-            { id: "TSG", name: "Hoffenheim", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e7/TSG_Hoffenheim_Logo.svg", telegram: "https://t.me/Hugosaito" },
-            { id: "KOE", name: "Koln", logo: "https://upload.wikimedia.org/wikipedia/en/5/53/1._FC_K%C3%B6ln_logo.svg", telegram: "https://t.me/bitchclick" },
-            { id: "SVW", name: "Werder Bremen", logo: "https://upload.wikimedia.org/wikipedia/commons/b/be/SV_Werder_Bremen_Logo.svg", telegram: "https://t.me/KaiZynxx" },
-            { id: "WOB", name: "Wolfsburg", logo: "https://upload.wikimedia.org/wikipedia/commons/f/f3/VfL_Wolfsburg_Logo.svg", telegram: "https://t.me/ADY295810" },
-            { id: "VFB", name: "Stuttgart", logo: "https://upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg", telegram: "https://t.me/yoho26" },
-            { id: "STP", name: "Saint Pauli", logo: "https://upload.wikimedia.org/wikipedia/en/f/f0/FC_St._Pauli_logo.svg", telegram: "https://t.me/ADY295810" },
-            { id: "M05", name: "Mainz", logo: "https://upload.wikimedia.org/wikipedia/commons/9/9e/1._FSV_Mainz_05_Logo.svg", telegram: "https://t.me/theinphyupyarmin" }
-        ];
+        let db, doc, setDoc;
+        const storageKey = 'bundesliga_15_team_local';
 
-        let fixtures = [], currentViewingMatchday = 10, TOTAL_ROUNDS = 11;
+        const TEAMS_LIST = [
+    {
+        "id": "BVB",
+        "name": "Borussia Dortmund",
+        "player": "yell wai lynn",
+        "telegram": "https://t.me/Lynn_for_Su",
+        "logo": "https://media.api-sports.io/football/teams/165.png"
+    },
+    {
+        "id": "BAY",
+        "name": "Bayern Munich",
+        "player": "t 9nie",
+        "telegram": "https://t.me/ZtotheT77",
+        "logo": "https://media.api-sports.io/football/teams/157.png"
+    },
+    {
+        "id": "LEV",
+        "name": "Bayer Leverkusen",
+        "player": "ko lay",
+        "telegram": "https://t.me/Kokokolui",
+        "logo": "https://media.api-sports.io/football/teams/168.png"
+    },
+    {
+        "id": "AUG",
+        "name": "Augsburg",
+        "player": "acetone10",
+        "telegram": "https://t.me/norbaybet20",
+        "logo": "https://media.api-sports.io/football/teams/170.png"
+    },
+    {
+        "id": "SGE",
+        "name": "Eintracht Frankfurt",
+        "player": "thar lin htet",
+        "telegram": "https://t.me/who_call223",
+        "logo": "https://media.api-sports.io/football/teams/169.png"
+    },
+    {
+        "id": "SVW",
+        "name": "Werder Bremen",
+        "player": "kyaw thaik",
+        "telegram": "https://t.me/Kyawthaik468",
+        "logo": "https://media.api-sports.io/football/teams/162.png"
+    },
+    {
+        "id": "RBL",
+        "name": "RB Leipzig",
+        "player": "Haze",
+        "telegram": "https://t.me/waiyan191203",
+        "logo": "https://media.api-sports.io/football/teams/173.png"
+    },
+    {
+        "id": "SCF",
+        "name": "Freiburg",
+        "player": "sai num pha",
+        "telegram": "https://t.me/sainumpha22",
+        "logo": "https://media.api-sports.io/football/teams/160.png"
+    },
+    {
+        "id": "KOE",
+        "name": "FC Köln",
+        "player": "klh 00",
+        "telegram": "https://t.me/Khine_Lin_Htay",
+        "logo": "https://media.api-sports.io/football/teams/192.png"
+    },
+    {
+        "id": "FCU",
+        "name": "Union Berlin",
+        "player": "leoforreal",
+        "telegram": "https://t.me/Leozzzzi",
+        "logo": "https://media.api-sports.io/football/teams/182.png"
+    },
+    {
+        "id": "TSG",
+        "name": "Hoffenheim",
+        "player": "Mg Chit",
+        "telegram": "",
+        "logo": "https://media.api-sports.io/football/teams/167.png"
+    },
+    {
+        "id": "BMG",
+        "name": "Mönchengladbach",
+        "player": "A_CHAN",
+        "telegram": "https://t.me/a_saw_chan",
+        "logo": "https://media.api-sports.io/football/teams/163.png"
+    },
+    {
+        "id": "SCP",
+        "name": "Paderborn",
+        "player": "Ko khant",
+        "telegram": "https://t.me/kokhant9921",
+        "logo": "https://media.api-sports.io/football/teams/185.png"
+    },
+    {
+        "id": "HSV",
+        "name": "Hamburger SV",
+        "player": "shweshwe",
+        "telegram": "https://t.me/LuLu1662017",
+        "logo": "https://media.api-sports.io/football/teams/175.png"
+    },
+    {
+        "id": "M05",
+        "name": "Mainz 05",
+        "player": "kaung khant hmue",
+        "telegram": "https://t.me/kaungkhanthmue10",
+        "logo": "https://media.api-sports.io/football/teams/164.png"
+    }
+];
+
+        let fixtures = [], currentViewingMatchday = 0, TOTAL_ROUNDS = TEAMS_LIST.length;
         let standingsData = [];
         
-        let RESULTS = {
-            0: [
-                { home: "BMU", away: "M05", hs: 3, as: 0 },
-                { home: "BVB", away: "STP", hs: 5, as: 2 },
-                { home: "B04", away: "VFB", hs: 4, as: 0 },
-                { home: "SGE", away: "WOB", hs: 3, as: 1 },
-                { home: "SCF", away: "SVW", hs: 3, as: 3 },
-                { home: "TSG", away: "KOE", hs: 3, as: 0 }
-            ],
-            1: [
-                { home: "BVB", away: "M05", hs: 3, as: 0 },
-                { home: "SCF", away: "VFB", hs: 2, as: 4 },
-                { home: "B04", away: "BMU", hs: 8, as: 2 },
-                { home: "SGE", away: "STP", hs: 9, as: 0 },
-                { home: "TSG", away: "WOB", hs: 5, as: 5 },
-                { home: "KOE", away: "SVW", hs: 5, as: 1 }
-            ],
-            2: [
-                { home: "B04", away: "M05", hs: 5, as: 1 },
-                { home: "B04", away: "BVB", hs: 5, as: 1 },
-                { home: "SGE", away: "BVB", hs: 2, as: 1 }, 
-                { home: "SCF", away: "BMU", hs: 0, as: 4 },
-                { home: "TSG", away: "STP", hs: 3, as: 0 },
-                { home: "KOE", away: "VFB", hs: 3, as: 8 },
-                { home: "SVW", away: "WOB", hs: 0, as: 3 }
-            ],
-            3: [
-                { home: "TSG", away: "BVB", hs: 6, as: 8 },
-                { home: "SVW", away: "STP", hs: 0, as: 3 },
-                { home: "SGE", away: "M05", hs: 4, as: 3 },
-                { home: "SCF", away: "B04", hs: 6, as: 7 },
-                { home: "KOE", away: "BMU", hs: 1, as: 6 },
-                { home: "WOB", away: "VFB", hs: 2, as: 5 }
-            ],
-            4: [
-                { home: "SCF", away: "M05", hs: 4, as: 0 },
-                { home: "TSG", away: "SGE", hs: 4, as: 4 },
-                { home: "KOE", away: "B04", hs: 4, as: 3 },
-                { home: "SVW", away: "BVB", hs: 0, as: 3 },
-                { home: "WOB", away: "BMU", hs: 0, as: 4 },
-                { home: "VFB", away: "STP", hs: 3, as: 0 }
-            ],
-            5: [
-                { home: "TSG", away: "M05", hs: 3, as: 0 },
-                { home: "KOE", away: "SCF", hs: 0, as: 4 },
-                { home: "SVW", away: "SGE", hs: 0, as: 3 },
-                { home: "WOB", away: "B04", hs: 2, as: 10 },
-                { home: "VFB", away: "BVB", hs: 2, as: 8 },
-                { home: "STP", away: "BMU", hs: 0, as: 3 }
-            ],
-            6: [
-                { home: "KOE", away: "M05", hs: 3, as: 0 },
-                { home: "SVW", away: "TSG", hs: 1, as: 4 },
-                { home: "WOB", away: "SCF", hs: 0, as: 3 },
-                { home: "VFB", away: "SGE", hs: 4, as: 2 },
-                { home: "STP", away: "B04", hs: 0, as: 3 },
-                { home: "BMU", away: "BVB", hs: 4, as: 2 }
-            ],
-            7: [
-                { home: "SVW", away: "M05", hs: "", as: "" },
-                { home: "WOB", away: "KOE", hs: 0, as: 3 },
-                { home: "VFB", away: "TSG", hs: 3, as: 4 },
-                { home: "STP", away: "SCF", hs: 0, as: 3 },
-                { home: "BMU", away: "SGE", hs: 3, as: 5 },
-                { home: "BVB", away: "B04", hs: 5, as: 6 }
-            ],
-            8: [
-                { home: "WOB", away: "M05", hs: 3, as: 0 },
-                { home: "VFB", away: "SVW", hs: 3, as: 0 },
-                { home: "STP", away: "KOE", hs: 0, as: 3 },
-                { home: "BMU", away: "TSG", hs: 7, as: 6 },
-                { home: "BVB", away: "SCF", hs: 6, as: 5 },
-                { home: "B04", away: "SGE", hs: 4, as: 2 }
-            ],
-            9: [
-                { home: "VFB", away: "M05", hs: 3, as: 0 },
-                { home: "STP", away: "WOB", hs: 0, as: 3 },
-                { home: "BMU", away: "SVW", hs: 3, as: 0 },
-                { home: "BVB", away: "KOE", hs: 6, as: 1 },
-                { home: "B04", away: "TSG", hs: 3, as: 3 },
-                { home: "SGE", away: "SCF", hs: 3, as: 5 }
-            ],
-            // ROUND 11 (Index 10) Updated Results
-            10: [
-                { home: "STP", away: "M05", hs: "", as: "" },
-                { home: "BMU", away: "VFB", hs: 1, as: 3 },
-                { home: "BVB", away: "WOB", hs: 3, as: 0 },
-                { home: "B04", away: "SVW", hs: 3, as: 0 },
-                { home: "SGE", away: "KOE", hs: 2, as: 2 },
-                { home: "SCF", away: "TSG", hs: 3, as: 2 }
-            ]
-        };
+        // Fresh season: no inherited scores.
+        let RESULTS = {};
 
         window.onload = async function() {
             generateFixedRoundRobinFixtures();
-            TOTAL_ROUNDS = fixtures.length;
             renderMatchdaySelector();
-
+            
+            try { RESULTS = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) { console.warn(e); }
+            processAllResults();
+            renderFixtures();
+            updateStandingsTable();
+            document.getElementById('sync-status').textContent = 'Local mode';
+            if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.appId) return;
+            document.getElementById('sync-status').textContent = 'Connecting...';
             try {
-                if (firebaseConfig.apiKey && firebaseConfig.apiKey.trim() !== "") {
-                    const app = initializeApp(firebaseConfig);
-                    const auth = getAuth(app);
-                    const db = getFirestore(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        try {
-                            await signInWithCustomToken(auth, __initial_auth_token);
-                        } catch (customErr) {
-                            await signInAnonymously(auth);
-                        }
-                    } else {
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js');
+                const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js');
+                const firestore = await import('https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js');
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = firestore.getFirestore(app);
+                doc = firestore.doc;
+                setDoc = firestore.setDoc;
+                const onSnapshot = firestore.onSnapshot;
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    try {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } catch (customErr) {
+                        console.warn("Custom token sign-in failed, falling back to anonymous auth:", customErr);
                         await signInAnonymously(auth);
                     }
-
-                    const docRef = doc(db, 'tournament_results', 'premier_league_12_team');
-                    onSnapshot(docRef, (docSnap) => {
-                        if (docSnap.exists() && docSnap.data().results) {
-                            const remoteRes = docSnap.data().results;
-                            if (remoteRes && Object.keys(remoteRes).length > 0) {
-                                RESULTS = remoteRes;
-                            }
-                        } else {
-                            setDoc(docRef, { results: RESULTS }).catch(console.error);
-                        }
-                        processAllResults();
-                        renderFixtures();
-                        updateStandingsTable();
-                    }, (error) => {
-                        console.error("Firestore listener error:", error);
-                        processAllResults();
-                        renderFixtures();
-                        updateStandingsTable();
-                    });
                 } else {
-                    document.getElementById('sync-status').innerText = 'Local Mode';
-                    document.getElementById('sync-status').className = 'text-xs font-bold text-amber-600';
+                    await signInAnonymously(auth);
+                }
+                
+                const docRef = doc(db, 'tournament_results', 'bundesliga_15_team');
+                
+                onSnapshot(docRef, (docSnap) => {
+                    document.getElementById("sync-status").textContent = "Connected";
+                    if (docSnap.exists() && docSnap.data().results) {
+                        // Merge remote results if available, keeping local defaults as base if empty
+                        const remoteResults = docSnap.data().results;
+                        if (remoteResults && Object.keys(remoteResults).length > 0) {
+                            RESULTS = { ...RESULTS, ...remoteResults };
+                        }
+                    } else {
+                        setDoc(docRef, { results: RESULTS }).catch(console.error);
+                    }
                     processAllResults();
                     renderFixtures();
                     updateStandingsTable();
-                }
+                }, (error) => {
+                    db = null;
+                    console.error("Firestore listener error:", error);
+                    document.getElementById("sync-status").textContent = "Offline / Error";
+                    processAllResults();
+                    renderFixtures();
+                    updateStandingsTable();
+                });
+
             } catch (e) {
-                console.warn("Firebase initialization skipped or failed, running in local mode:", e);
-                document.getElementById('sync-status').innerText = 'Local Mode';
-                document.getElementById('sync-status').className = 'text-xs font-bold text-amber-600';
+                db = null;
+                console.error("Auth/Init error:", e);
+                document.getElementById("sync-status").textContent = "Offline / Error";
                 processAllResults();
                 renderFixtures();
                 updateStandingsTable();
@@ -312,44 +329,16 @@
 
         function processAllResults() {
             standingsData = TEAMS_LIST.map(t => ({ ...t, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 }));
-            
-            fixtures.forEach((roundFixtures, rIdx) => {
-                const roundResults = RESULTS[rIdx] || [];
-                roundFixtures.forEach(fix => {
-                    const res = roundResults.find(r => r.home === fix.home && r.away === fix.away);
-                    if (!res) return;
+            Object.values(RESULTS).forEach(round => {
+                if (!round) return;
+                round.forEach(res => {
                     if (res.hs === undefined || res.hs === null || res.hs === "" || res.as === undefined || res.as === null || res.as === "") return;
-
-                    const h = standingsData.find(t => t.id === fix.home);
-                    const a = standingsData.find(t => t.id === fix.away);
-                    if (!h || !a) return;
-
-                    const hs = parseInt(res.hs);
-                    const as = parseInt(res.as);
-
-                    h.mp++;
-                    a.mp++;
-                    h.gf += hs;
-                    h.ga += as;
-                    a.gf += as;
-                    a.ga += hs;
-                    h.gd = h.gf - h.ga;
-                    a.gd = a.gf - a.ga;
-
-                    if (hs > as) {
-                        h.w++;
-                        h.pts += 3;
-                        a.l++;
-                    } else if (hs < as) {
-                        a.w++;
-                        a.pts += 3;
-                        h.l++;
-                    } else {
-                        h.d++;
-                        a.d++;
-                        h.pts += 1;
-                        a.pts += 1;
-                    }
+                    const h = standingsData.find(t => t.id === res.home), a = standingsData.find(t => t.id === res.away);
+                    if(!h || !a) return;
+                    const hs = parseInt(res.hs), as = parseInt(res.as);
+                    h.mp++; a.mp++; h.gf += hs; h.ga += as; a.gf += as; a.ga += hs;
+                    h.gd = h.gf - h.ga; a.gd = a.gf - a.ga;
+                    if (hs > as) { h.w++; h.pts += 3; a.l++; } else if (hs < as) { a.w++; a.pts += 3; h.l++; } else { h.d++; a.d++; h.pts += 1; a.pts += 1; }
                 });
             });
         }
@@ -357,21 +346,23 @@
         window.switchTab = function(tab) {
             document.getElementById('tab-fixtures-content').classList.toggle('hidden', tab !== 'fixtures');
             document.getElementById('tab-standings-content').classList.toggle('hidden', tab !== 'standings');
-            document.getElementById('tab-fixtures-btn').className = tab === 'fixtures' ? "px-3 py-1.5 rounded-md text-[10px] font-bold text-white bg-[#d3010c] shadow-lg" : "px-3 py-1.5 rounded-md text-[10px] font-bold text-slate-600";
-            document.getElementById('tab-standings-btn').className = tab === 'standings' ? "px-3 py-1.5 rounded-md text-[10px] font-bold text-white bg-[#d3010c] shadow-lg" : "px-3 py-1.5 rounded-md text-[10px] font-bold text-slate-600";
+            document.getElementById('tab-fixtures-btn').className = tab === 'fixtures' ? "px-3 py-1.5 rounded-md text-[10px] font-bold text-red-600 bg-white shadow-sm" : "px-3 py-1.5 rounded-md text-[10px] font-bold text-slate-500";
+            document.getElementById('tab-standings-btn').className = tab === 'standings' ? "px-3 py-1.5 rounded-md text-[10px] font-bold text-red-600 bg-white shadow-sm" : "px-3 py-1.5 rounded-md text-[10px] font-bold text-slate-500";
             if(tab === 'standings') updateStandingsTable();
         };
 
         function generateFixedRoundRobinFixtures() {
-            const numTeams = TEAMS_LIST.length;
-            for (let round = 0; round < numTeams - 1; round++) {
-                const roundMatches = [];
-                for (let i = 0; i < numTeams / 2; i++) {
-                    const home = (round + i) % (numTeams - 1);
-                    const away = (i === 0) ? numTeams - 1 : (numTeams - 1 - i + round) % (numTeams - 1);
-                    roundMatches.push({ home: TEAMS_LIST[home].id, away: TEAMS_LIST[away].id });
+            fixtures = [];
+            const rotation = TEAMS_LIST.map(t => t.id);
+            if (rotation.length % 2) rotation.push(null);
+            for (let round = 0; round < rotation.length - 1; round++) {
+                const matches = [];
+                for (let i = 0; i < rotation.length / 2; i++) {
+                    const home = rotation[i], away = rotation[rotation.length - 1 - i];
+                    if (home && away) matches.push({ home, away });
                 }
-                fixtures.push(roundMatches);
+                fixtures.push(matches);
+                rotation.splice(1, 0, rotation.pop());
             }
         }
 
@@ -380,12 +371,12 @@
             container.innerHTML = '';
             for (let r = 0; r < TOTAL_ROUNDS; r++) {
                 const btn = document.createElement('button');
-                btn.className = `flex-shrink-0 px-3 py-1 rounded-lg font-bold text-[10px] border ${r === currentViewingMatchday ? 'bg-[#d3010c] text-white border-[#d3010c]' : 'bg-white text-slate-600 border-slate-200'}`;
+                btn.className = `flex-shrink-0 px-3 py-1 rounded-lg font-bold text-[10px] border ${r === 0 ? 'bg-red-600 text-white border-red-600' : 'bg-slate-50 text-slate-600 border-slate-200'}`;
                 btn.innerText = `R${r + 1}`;
                 btn.onclick = () => { 
                     currentViewingMatchday = r; 
                     document.querySelectorAll('#matchday-selector-container button').forEach((b, idx) => {
-                        b.className = `flex-shrink-0 px-3 py-1 rounded-lg font-bold text-[10px] border ${idx === r ? 'bg-[#d3010c] text-white border-[#d3010c]' : 'bg-white text-slate-600 border-slate-200'}`;
+                        b.className = `flex-shrink-0 px-3 py-1 rounded-lg font-bold text-[10px] border ${idx === r ? 'bg-red-600 text-white border-red-600' : 'bg-slate-50 text-slate-600 border-slate-200'}`;
                     });
                     renderFixtures(); 
                 };
@@ -400,54 +391,62 @@
             document.getElementById('fixture-round-title').innerText = `ROUND ${currentViewingMatchday + 1}`;
             const roundData = fixtures[currentViewingMatchday];
             const roundResults = RESULTS[currentViewingMatchday] || [];
-
+            
             roundData.forEach(match => {
-                const h = TEAMS_LIST.find(t => t.id === match.home);
-                const a = TEAMS_LIST.find(t => t.id === match.away);
+                const h = TEAMS_LIST.find(t => t.id === match.home), a = TEAMS_LIST.find(t => t.id === match.away);
                 const res = roundResults.find(r => r.home === h.id && r.away === a.id);
-
-                let scoreDisplay = '<span class="text-[#d3010c] font-black text-[10px] w-[20%] text-center">VS</span>';
+                
+                let scoreDisplay = '<span class="text-red-600 font-black text-[10px] w-[20%] text-center">VS</span>';
                 if (res && res.hs !== undefined && res.hs !== null && res.hs !== "") {
-                    scoreDisplay = `<span class="text-slate-800 font-bold text-xs w-[20%] text-center bg-slate-100 py-1 rounded border border-slate-200">${res.hs} - ${res.as}</span>`;
+                    scoreDisplay = `<span class="text-slate-800 font-bold text-xs w-[20%] text-center">${res.hs} - ${res.as}</span>`;
                 }
 
                 const card = document.createElement('div');
-                card.className = "bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between shadow-sm";
+                card.className = "bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between shadow-sm hover:border-red-300 transition";
                 card.innerHTML = `
-                    <div class="flex items-center gap-2 w-[40%]"><img src="${h.logo}" class="w-8 h-8 object-contain" crossorigin="anonymous"><a href="${h.telegram}" target="_blank" class="text-xs font-bold truncate hover:text-[#d3010c] text-slate-800">${h.name}</a></div>
+                    <div class="flex items-center gap-2 w-[40%]"><img src="${h.logo}" class="w-8 h-8 object-contain" ><a ${h.telegram ? `href="${h.telegram}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'} class="text-xs font-bold truncate text-slate-800 hover:text-red-600">${h.name}<span class="block text-[10px] text-slate-500 font-normal">${h.player}</span></a></div>
                     ${scoreDisplay}
-                    <div class="flex items-center gap-2 w-[40%] justify-end"><a href="${a.telegram}" target="_blank" class="text-xs font-bold truncate hover:text-[#d3010c] text-slate-800 text-right">${a.name}</a><img src="${a.logo}" class="w-8 h-8 object-contain" crossorigin="anonymous"></div>`;
+                    <div class="flex items-center gap-2 w-[40%] justify-end"><a ${a.telegram ? `href="${a.telegram}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'} class="text-xs font-bold truncate text-slate-800 hover:text-red-600 text-right">${a.name}<span class="block text-[10px] text-slate-500 font-normal">${a.player}</span></a><img src="${a.logo}" class="w-8 h-8 object-contain" ></div>`;
                 container.appendChild(card);
             });
+            const playing = new Set(roundData.flatMap(m => [m.home, m.away]));
+            const bye = TEAMS_LIST.find(t => !playing.has(t.id));
+            if (bye) {
+                const note = document.createElement('div');
+                note.className = 'bg-amber-50 border-2 border-amber-400 rounded-xl p-4 flex items-center gap-3 shadow-sm';
+                note.innerHTML = `
+                    <div class="bg-amber-400/15 rounded-lg p-2 shrink-0"><img src="${bye.logo}" alt="" class="w-10 h-10 object-contain"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[11px] font-black tracking-wider text-amber-700 uppercase"><i class="fa-solid fa-calendar-day mr-1"></i> ROUND ${currentViewingMatchday + 1} · BYE / REST DAY</div>
+                        <div class="text-base font-black text-slate-900">${bye.name}</div>
+                        <div class="text-sm font-semibold text-amber-800">${bye.player}</div>
+                        <div class="text-[11px] text-amber-900 mt-1">ဒီ Round မှာ ကစားရန်မလိုပါ</div>
+                    </div>
+                    <span class="shrink-0 rounded-md bg-amber-400 text-[#332008] px-2 py-1 text-xs font-black">BYE</span>`;
+                container.appendChild(note);
+            }
         }
 
         function updateStandingsTable() {
             const tbody = document.getElementById('standings-table-body');
             if(!tbody) return;
-            
-            const sorted = [...standingsData].sort((a, b) => {
-                if (b.pts !== a.pts) return b.pts - a.pts;
-                if (b.gd !== a.gd) return b.gd - a.gd;
-                if (b.gf !== a.gf) return b.gf - a.gf;
-                return a.name.localeCompare(b.name);
-            });
-
+            const sorted = [...standingsData].sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
             tbody.innerHTML = sorted.map((t, i) => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-3 px-2 font-bold text-slate-400">${i+1}</td>
-                    <td class="text-left py-3 pl-2"><a href="${t.telegram}" target="_blank" class="flex items-center gap-2"><img src="${t.logo}" class="w-5 h-5 object-contain" crossorigin="anonymous"><span class="font-semibold text-slate-800 hover:text-[#d3010c]">${t.name}</span></a></td>
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-2 text-slate-500 font-semibold">${i+1}</td>
+                    <td class="text-left py-3 pl-2"><a ${t.telegram ? `href="${t.telegram}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'} class="flex items-center gap-2"><img src="${t.logo}" class="w-5 h-5 object-contain" ><span class="font-semibold text-slate-800 hover:text-red-600">${t.name}<span class="block text-[9px] text-slate-500">${t.player}</span></span></a></td>
                     <td class="py-3">${t.mp}</td><td class="py-3">${t.w}</td><td class="py-3">${t.d}</td><td class="py-3">${t.l}</td>
                     <td class="py-3 hidden sm:table-cell">${t.gf}</td><td class="py-3 hidden sm:table-cell">${t.ga}</td>
-                    <td class="py-3 font-semibold">${t.gd}</td><td class="py-3 font-black text-[#d3010c] text-sm">${t.pts}</td>
+                    <td class="py-3">${t.gd}</td><td class="py-3 font-black text-red-600">${t.pts}</td>
                 </tr>`).join('');
         }
-
+        
         window.changeMatchday = function(d) {
             let n = currentViewingMatchday + d;
             if (n >= 0 && n < TOTAL_ROUNDS) { 
                 currentViewingMatchday = n; 
                 document.querySelectorAll('#matchday-selector-container button').forEach((b, idx) => {
-                    b.className = `flex-shrink-0 px-3 py-1 rounded-lg font-bold text-[10px] border ${idx === n ? 'bg-[#d3010c] text-white border-[#d3010c]' : 'bg-white text-slate-600 border-slate-200'}`;
+                    b.className = `flex-shrink-0 px-3 py-1 rounded-lg font-bold text-[10px] border ${idx === n ? 'bg-red-600 text-white border-red-600' : 'bg-slate-50 text-slate-600 border-slate-200'}`;
                 });
                 renderFixtures(); 
             }
@@ -499,20 +498,19 @@
             const roundResults = RESULTS[roundIdx] || [];
 
             roundData.forEach((match) => {
-                const h = TEAMS_LIST.find(t => t.id === match.home);
-                const a = TEAMS_LIST.find(t => t.id === match.away);
+                const h = TEAMS_LIST.find(t => t.id === match.home), a = TEAMS_LIST.find(t => t.id === match.away);
                 const res = roundResults.find(r => r.home === h.id && r.away === a.id) || { home: h.id, away: a.id, hs: '', as: '' };
 
                 const row = document.createElement('div');
                 row.className = "bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2";
                 row.innerHTML = `
-                    <div class="text-xs font-bold w-[38%] truncate text-right text-slate-800">${h.name}</div>
+                    <div class="text-xs font-bold w-[38%] truncate text-right text-slate-800">${h.name}<span class="block text-[9px] text-slate-500">${h.player}</span></div>
                     <div class="flex items-center gap-1 w-[24%] justify-center">
-                        <input type="number" min="0" data-home="${h.id}" data-away="${a.id}" class="hs-input w-10 bg-white border border-slate-300 rounded text-center text-xs font-bold py-1 text-slate-800 focus:outline-none focus:border-[#d3010c]" value="${res.hs !== undefined ? res.hs : ''}">
+                        <input type="number" min="0" data-home="${h.id}" data-away="${a.id}" class="hs-input w-10 bg-white border border-slate-300 rounded text-center text-xs font-bold py-1 text-slate-800 focus:outline-none focus:border-red-600" value="${res.hs !== undefined ? res.hs : ''}">
                         <span class="text-slate-400">-</span>
-                        <input type="number" min="0" data-home="${h.id}" data-away="${a.id}" class="as-input w-10 bg-white border border-slate-300 rounded text-center text-xs font-bold py-1 text-slate-800 focus:outline-none focus:border-[#d3010c]" value="${res.as !== undefined ? res.as : ''}">
+                        <input type="number" min="0" data-home="${h.id}" data-away="${a.id}" class="as-input w-10 bg-white border border-slate-300 rounded text-center text-xs font-bold py-1 text-slate-800 focus:outline-none focus:border-red-600" value="${res.as !== undefined ? res.as : ''}">
                     </div>
-                    <div class="text-xs font-bold w-[38%] truncate text-slate-800">${a.name}</div>
+                    <div class="text-xs font-bold w-[38%] truncate text-slate-800">${a.name}<span class="block text-[9px] text-slate-500">${a.player}</span></div>
                 `;
                 container.appendChild(row);
             });
@@ -542,7 +540,19 @@
             processAllResults();
             renderFixtures();
             updateStandingsTable();
-            closeAdminModal();
+
+            if (!db) {
+                try { localStorage.setItem(storageKey, JSON.stringify(RESULTS)); closeAdminModal(); }
+                catch (err) { alert('Local save failed.'); console.error(err); }
+                return;
+            }
+            try {
+                const docRef = doc(db, 'tournament_results', 'bundesliga_15_team');
+                await setDoc(docRef, { results: RESULTS });
+                closeAdminModal();
+            } catch(err) {
+                console.error("Error saving to Firebase:", err);
+            }
         };
     </script>
 </body>
