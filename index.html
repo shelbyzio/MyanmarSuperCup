@@ -258,13 +258,15 @@
         let standingsData = [];
         
         // Fresh season: no inherited scores.
-        let RESULTS = {};
+        const ROUND_ONE_RESULTS = [{"home": "AUG", "away": "SCP", "hs": 0, "as": 3}, {"home": "SGE", "away": "BMG", "hs": 0, "as": 3}, {"home": "SVW", "away": "TSG", "hs": 3, "as": 2}, {"home": "RBL", "away": "FCU", "hs": 2, "as": 7}];
+        let RESULTS = { 0: ROUND_ONE_RESULTS };
 
         window.onload = async function() {
             generateFixedRoundRobinFixtures();
             renderMatchdaySelector();
             
             try { RESULTS = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) { console.warn(e); }
+            RESULTS[0] = ROUND_ONE_RESULTS.map(result => ({ ...result }));
             processAllResults();
             renderFixtures();
             updateStandingsTable();
@@ -300,7 +302,7 @@
                         // Merge remote results if available, keeping local defaults as base if empty
                         const remoteResults = docSnap.data().results;
                         if (remoteResults && Object.keys(remoteResults).length > 0) {
-                            RESULTS = { ...RESULTS, ...remoteResults };
+                            RESULTS = { ...RESULTS, ...remoteResults, 0: ROUND_ONE_RESULTS.map(result => ({ ...result })) };
                         }
                     } else {
                         setDoc(docRef, { results: RESULTS }).catch(console.error);
