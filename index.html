@@ -260,7 +260,8 @@
         // Fresh season: no inherited scores.
         const ROUND_ONE_RESULTS = [{"home": "AUG", "away": "SCP", "hs": 0, "as": 3}, {"home": "SGE", "away": "BMG", "hs": 0, "as": 3}, {"home": "SVW", "away": "TSG", "hs": 3, "as": 2}, {"home": "RBL", "away": "FCU", "hs": 2, "as": 7}];
         const ROUND_TWO_RESULTS = [{"home": "LEV", "away": "BMG", "hs": 0, "as": 3}, {"home": "AUG", "away": "TSG", "hs": 0, "as": 3}, {"home": "SGE", "away": "FCU", "hs": 0, "as": 3}, {"home": "SVW", "away": "KOE", "hs": 3, "as": 0}];
-        let RESULTS = { 0: ROUND_ONE_RESULTS, 1: ROUND_TWO_RESULTS };
+        const ROUND_THREE_RESULTS = [{"home": "BAY", "away": "TSG", "hs": 0, "as": 3}, {"home": "LEV", "away": "FCU", "hs": 0, "as": 3}, {"home": "SVW", "away": "RBL", "hs": 3, "as": 0}];
+        let RESULTS = { 0: ROUND_ONE_RESULTS, 1: ROUND_TWO_RESULTS, 2: ROUND_THREE_RESULTS };
 
         window.onload = async function() {
             generateFixedRoundRobinFixtures();
@@ -269,6 +270,7 @@
             try { RESULTS = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) { console.warn(e); }
             RESULTS[0] = ROUND_ONE_RESULTS.map(result => ({ ...result }));
             RESULTS[1] = ROUND_TWO_RESULTS.map(result => ({ ...result }));
+            RESULTS[2] = ROUND_THREE_RESULTS.map(result => ({ ...result }));
             processAllResults();
             renderFixtures();
             updateStandingsTable();
@@ -304,7 +306,7 @@
                         // Merge remote results if available, keeping local defaults as base if empty
                         const remoteResults = docSnap.data().results;
                         if (remoteResults && Object.keys(remoteResults).length > 0) {
-                            RESULTS = { ...RESULTS, ...remoteResults, 0: ROUND_ONE_RESULTS.map(result => ({ ...result })), 1: ROUND_TWO_RESULTS.map(result => ({ ...result })) };
+                            RESULTS = { ...RESULTS, ...remoteResults, 0: ROUND_ONE_RESULTS.map(result => ({ ...result })), 1: ROUND_TWO_RESULTS.map(result => ({ ...result })), 2: ROUND_THREE_RESULTS.map(result => ({ ...result })) };
                         }
                     } else {
                         setDoc(docRef, { results: RESULTS }).catch(console.error);
